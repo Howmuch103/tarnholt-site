@@ -1,0 +1,8 @@
+{
+  "name": "tarnholt-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Construction company website with a 3D building that goes up as you scroll",
+  "scripts": { "dev": "node dev-server.mjs" }
+}

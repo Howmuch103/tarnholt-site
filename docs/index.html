@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tarnholt Construction</title>
+<meta name="description" content="Tarnholt builds housing, workplaces and public buildings, from the first pile to handover.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400..600&display=swap">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+</head><body>
+<style>
+/* Layout: one fixed 3D street behind the page. Copy holds the left column, the building the right.
+   One opaque yellow programme sheet interrupts the scene. Type width expands under scroll like a member under load. */
+:root {
+  --sky: #c6d9e2;
+  --ink: #102d38;
+  --ink-soft: #2b4853;
+  --paper: #edf2f2;
+  --crane: #f5bd1f;
+  --verdigris: #2f6d60;
+  --night: #0c1f2c;
+  --line: rgba(16, 45, 56, .28);
+  --display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --body: "Instrument Sans", "Segoe UI", Arial, sans-serif;
+  --gutter: clamp(16px, 4vw, 64px);
+  color-scheme: light;
+}
+html { scroll-behavior: smooth; background: var(--sky); -webkit-text-size-adjust: 100%; }
+body { background: var(--sky); color: var(--ink); font: 400 1.125rem/1.55 var(--body); overflow-x: clip; }
+*, *::before, *::after { box-sizing: border-box; }
+h1, h2, h3, p, ul, fieldset, legend { margin: 0; padding: 0; border: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+#scene { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 0; display: block; pointer-events: none; }
+.veil { position: fixed; inset: 0; z-index: 0; background: var(--now, var(--sky)); opacity: .9; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, #000 26%, transparent 54%); mask-image: linear-gradient(90deg, #000 26%, transparent 54%); }
+main, footer { position: relative; z-index: 1; }
+.wrap {
+  width: 100%; max-width: 1600px; margin-inline: auto;
+  padding-left: max(16px, var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(16px, var(--gutter), env(safe-area-inset-right, 0px));
+}
+.skip { position: fixed; left: 16px; top: -80px; z-index: 30; background: var(--ink); color: var(--paper); padding: 12px 18px; }
+.skip:focus { top: calc(12px + env(safe-area-inset-top, 0px)); }
+
+/* Header */
+.top { position: fixed; inset: 0 0 auto; z-index: 20; padding-top: env(safe-area-inset-top, 0px); color: var(--ink); background: var(--head, var(--sky)); transition: color .35s; }
+.top[data-tone="light"] { color: var(--paper); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; font: 800 1.3rem/1 var(--display); font-stretch: 110%; letter-spacing: -.02em; }
+.brand svg { width: 28px; height: 28px; flex: none; }
+.links { display: flex; gap: 32px; align-items: center; font-size: 1rem; font-weight: 500; }
+.links a:not(.btn) { text-decoration: none; padding-block: 10px; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 0 2px no-repeat; transition: background-size .3s; }
+.links a:not(.btn):hover { background-size: 100% 2px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 26px;
+  border: 0; border-radius: 2px; background: var(--crane); color: var(--ink);
+  font: 600 1.0625rem/1.2 var(--body); text-decoration: none; cursor: pointer;
+  box-shadow: 0 0 0 var(--ink); transition: transform .2s, box-shadow .2s;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 5px 0 var(--ink); }
+.btn:active { transform: translateY(0); box-shadow: 0 0 0 var(--ink); }
+.btn.dark { background: var(--ink); color: var(--paper); }
+.top .btn { min-height: 44px; padding: 8px 18px; font-size: 1rem; }
+
+/* Hero */
+.hero { min-height: 100vh; min-height: 100svh; display: grid; align-items: end; }
+.hero .wrap { padding-block: 110px clamp(32px, 7vh, 80px); }
+h1 { font: 800 clamp(3rem, 7.1vw, 8rem)/.92 var(--display); font-variation-settings: "wdth" var(--w, 100); letter-spacing: -.045em; }
+h1 span { display: block; white-space: nowrap; }
+.hero p { max-width: 31rem; margin-top: 28px; font-size: clamp(1.125rem, 1.35vw, 1.375rem); line-height: 1.45; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 32px; }
+.text-link { min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.text-link:hover { text-decoration-thickness: 4px; }
+
+/* Build chapters */
+.chapter { min-height: 260vh; padding-top: 42vh; }
+.chapter .wrap { height: 100%; }
+.chapter .copy { position: sticky; top: 32vh; max-width: 46rem; }
+.chapter .track { min-height: 190vh; }
+.chapter p { max-width: 27rem; margin-top: 24px; font-size: clamp(1.125rem, 1.35vw, 1.375rem); line-height: 1.45; }
+.word { font: 800 clamp(3.5rem, 10vw, 10.5rem)/.86 var(--display); font-variation-settings: "wdth" var(--w, 112); letter-spacing: -.05em; }
+.chapter .word { white-space: nowrap; }
+#skin { padding-bottom: 72vh; }
+#light { padding-top: 98vh; color: var(--paper); }
+
+/* Levelling staff */
+.staff { position: fixed; z-index: 5; right: max(var(--gutter), env(safe-area-inset-right, 0px)); top: 50%; width: 112px; margin-top: -170px; display: grid; justify-items: end; gap: 12px; color: var(--ink); opacity: 0; transition: opacity .4s, color .35s; pointer-events: none; }
+.staff.on { opacity: 1; }
+.staff[data-tone="light"] { color: var(--paper); }
+.staff canvas { width: 64px; height: 300px; display: block; }
+.staff output { font: 700 1.125rem/1 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Programme */
+.programme { background: var(--crane); min-height: 150vh; display: grid; align-items: center; }
+.programme .wrap { padding-block: clamp(96px, 14vh, 160px); }
+.section-title { font: 800 clamp(2.5rem, 5.6vw, 6rem)/.94 var(--display); font-stretch: 100%; letter-spacing: -.04em; text-wrap: balance; max-width: 15ch; }
+.lead { max-width: 36rem; margin-top: 24px; font-size: clamp(1.125rem, 1.35vw, 1.375rem); line-height: 1.45; }
+.gantt { margin-top: clamp(48px, 8vh, 88px); list-style: none; }
+.gantt li, .weeks { display: grid; grid-template-columns: minmax(150px, 15rem) minmax(0, 1fr); column-gap: 24px; align-items: center; }
+.gantt li { border-top: 1px solid var(--line); min-height: 72px; }
+.gantt li:last-child { border-bottom: 1px solid var(--line); }
+.gantt strong { font: 700 clamp(1.125rem, 1.5vw, 1.5rem)/1.15 var(--display); }
+.lane { position: relative; height: 72px; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 6)); }
+.bar { position: absolute; left: calc(var(--from) / 72 * 100%); width: calc((var(--to) - var(--from)) / 72 * 100%); top: 14px; bottom: 14px; background: var(--ink); transform-origin: left; }
+.bar.key { background: var(--verdigris); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.weeks { margin-top: 12px; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.weeks div { grid-column: 2; display: flex; justify-content: space-between; }
+
+/* Services and projects share the scene */
+.scene-intro { min-height: 100vh; display: grid; align-items: center; }
+.beat { min-height: 105vh; display: grid; align-items: center; }
+.beat .copy { max-width: 31rem; }
+.beat h3 { font: 800 clamp(2.25rem, 4.2vw, 4.6rem)/.95 var(--display); font-variation-settings: "wdth" var(--w, 100); letter-spacing: -.035em; }
+.beat p { margin-top: 20px; font-size: clamp(1.125rem, 1.35vw, 1.375rem); line-height: 1.45; }
+.project { min-height: 140vh; }
+.specs { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 22px; padding: 0; list-style: none; font: 700 1.125rem/1.4 var(--display); }
+
+/* Brief */
+.brief { min-height: 125vh; display: grid; align-items: center; }
+.brief .wrap { padding-block: 110px 80px; }
+.sheet { width: min(100%, 35rem); background: var(--ink); color: var(--paper); padding: clamp(24px, 3vw, 44px); border-radius: 2px; }
+.sheet h2 { font: 800 clamp(2.25rem, 3.6vw, 3.75rem)/.95 var(--display); letter-spacing: -.035em; }
+.sheet form { display: grid; gap: 26px; margin-top: 28px; }
+.sheet legend, .sheet label.field { font-weight: 600; font-size: 1.0625rem; }
+.types { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.types label { position: relative; }
+.types input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.types span { display: grid; place-items: center; min-height: 48px; border: 1px solid #6f8993; border-radius: 2px; transition: background .2s, color .2s; }
+.types input:hover + span { border-color: var(--paper); }
+.types input:checked + span { background: var(--crane); border-color: var(--crane); color: var(--ink); font-weight: 600; }
+.types input:focus-visible + span { outline: 3px solid var(--paper); outline-offset: 2px; }
+.row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; }
+.row output { font: 700 1.125rem/1.2 var(--display); font-variant-numeric: tabular-nums; }
+input[type="range"] { width: 100%; height: 44px; margin: 4px 0 0; accent-color: var(--crane); cursor: pointer; }
+textarea { width: 100%; min-height: 92px; margin-top: 10px; padding: 12px 14px; border: 1px solid #6f8993; border-radius: 2px; background: #173b48; color: var(--paper); font: inherit; resize: vertical; }
+textarea::placeholder { color: #b4c6cd; }
+.sheet .btn { width: 100%; }
+.sheet .btn:hover { box-shadow: 0 5px 0 #6f8993; }
+.status { min-height: 1.5em; font-size: 1rem; }
+.mail { user-select: all; font-weight: 600; overflow-wrap: anywhere; }
+
+footer { background: var(--night); color: var(--paper); }
+footer .wrap { padding-block: clamp(56px, 9vh, 96px) 32px; }
+.foot-word { font: 800 clamp(3.4rem, 15.5vw, 16.5rem)/.8 var(--display); font-variation-settings: "wdth" var(--w, 112); letter-spacing: -.055em; white-space: nowrap; }
+.foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; margin-top: clamp(40px, 7vh, 72px); font-size: 1rem; }
+.foot-row p { max-width: 36rem; }
+
+@media (max-width: 1000px) { .staff { display: none; } .links a:not(.btn) { display: none; } }
+@media (max-width: 760px) {
+  .top .wrap { min-height: 64px; }
+  h1 { font-size: clamp(2.7rem, 13.2vw, 6rem); }
+  .hero .wrap { padding-block: 90px 24px; }
+  .hero p { margin-top: 18px; }
+  .actions { margin-top: 20px; }
+  .actions .btn { width: 100%; }
+  .veil { -webkit-mask-image: linear-gradient(0deg, #000 36%, transparent 56%); mask-image: linear-gradient(0deg, #000 36%, transparent 56%); }
+  .project { min-height: 105vh; }
+  .chapter { padding-top: 70vh; }
+  .chapter .copy { top: 62vh; }
+  .chapter .copy, .beat .copy, .scene-intro .copy { background: var(--paper); padding: 22px 20px 24px; border-radius: 2px; }
+  #light { padding-top: 120vh; }
+  #light .copy { background: var(--ink); }
+  .chapter p, .beat p { margin-top: 14px; font-size: 1.0625rem; }
+  .word { font-size: clamp(3.2rem, 15vw, 6rem); }
+  .beat, .scene-intro { align-items: end; padding-bottom: 5vh; }
+  .brief { align-items: end; padding-top: 55vh; }
+  .brief .wrap { padding-block: 20px 40px; }
+  .gantt li { grid-template-columns: minmax(0, 1fr); padding-block: 14px; gap: 8px; }
+  .lane { height: 34px; }
+  .bar { top: 4px; bottom: 4px; }
+  .weeks { grid-template-columns: minmax(0, 1fr); }
+  .weeks div { grid-column: 1; }
+}
+.no-gl #scene, .no-gl .staff { display: none; }
+.no-gl #light { background: var(--night); }
+.no-gl .veil { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
+</style>
+
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+
+<header class="top" id="top" data-tone="dark">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="Tarnholt, back to top">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 5h24L14 21z" fill="currentColor"/><path d="M2 25h24" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+      Tarnholt
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#programme">Programme</a>
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a class="btn" href="#brief">Plan a building</a>
+    </nav>
+  </div>
+</header>
+
+<div class="staff" id="staff" aria-hidden="true">
+  <canvas id="staffCanvas"></canvas>
+  <output id="level">±0.000 m</output>
+</div>
+
+<main id="main">
+  <section class="hero" id="home" data-tone="dark">
+    <div class="wrap">
+      <h1 id="title"><span>From bedrock</span><span>to roofline</span></h1>
+      <p>Tarnholt is a building contractor for housing, workplaces and public buildings. One team runs the job from the first pile to handover.</p>
+      <div class="actions">
+        <a class="btn dark" href="#brief">Plan a building</a>
+        <a class="text-link" href="#ground">Watch one go up</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="ground" data-tone="dark"><div class="wrap track"><div class="copy">
+    <h2 class="word">Ground</h2>
+    <p>We dig 4.2 metres below street level. Concrete piles carry the load down to firm ground, and the basement slab ties them together.</p>
+  </div></div></section>
+
+  <section class="chapter" id="frame" data-tone="dark"><div class="wrap track"><div class="copy">
+    <h2 class="word">Frame</h2>
+    <p>The concrete core climbs first and keeps the frame steady. Columns and slabs follow, 3.6 metres a storey, up to 32.4.</p>
+  </div></div></section>
+
+  <section class="chapter" id="skin" data-tone="dark"><div class="wrap track"><div class="copy">
+    <h2 class="word">Skin</h2>
+    <p>Glass goes in, then the green metal fins. Once the lower floors are sealed, interior work starts there while panels go up above.</p>
+  </div></div></section>
+
+  <section class="chapter" id="light" data-tone="light"><div class="wrap track"><div class="copy">
+    <h2 class="word">Light</h2>
+    <p>The crane comes down and the trees go in. We test every system, walk each room with you and hand over the keys.</p>
+  </div></div></section>
+
+  <section class="programme" id="programme" data-tone="dark" data-opaque>
+    <div class="wrap">
+      <h2 class="section-title">Nine storeys on one programme</h2>
+      <p class="lead">Trades overlap so the site keeps moving. This is an example 72-week programme. Yours is set after the site survey.</p>
+      <ul class="gantt">
+        <li><strong>Survey and design</strong><div class="lane"><span class="bar" style="--from:0;--to:12"></span><span class="sr">Weeks 0 to 12</span></div></li>
+        <li><strong>Groundworks</strong><div class="lane"><span class="bar" style="--from:9;--to:24"></span><span class="sr">Weeks 9 to 24</span></div></li>
+        <li><strong>Frame</strong><div class="lane"><span class="bar" style="--from:20;--to:44"></span><span class="sr">Weeks 20 to 44</span></div></li>
+        <li><strong>Facade</strong><div class="lane"><span class="bar" style="--from:34;--to:56"></span><span class="sr">Weeks 34 to 56</span></div></li>
+        <li><strong>Interiors</strong><div class="lane"><span class="bar" style="--from:42;--to:68"></span><span class="sr">Weeks 42 to 68</span></div></li>
+        <li><strong>Testing and handover</strong><div class="lane"><span class="bar key" style="--from:64;--to:72"></span><span class="sr">Weeks 64 to 72</span></div></li>
+      </ul>
+      <div class="weeks" aria-hidden="true"><div><span>Week 0</span><span>24</span><span>48</span><span>72</span></div></div>
+    </div>
+  </section>
+
+  <div id="services" data-tone="dark">
+    <section class="scene-intro" id="servicesIntro"><div class="wrap"><div class="copy">
+      <h2 class="section-title">Four ways to work on a building</h2>
+    </div></div></section>
+    <article class="beat" id="s-new"><div class="wrap"><div class="copy">
+      <h3>New buildings</h3>
+      <p>Ground, frame, facade and interiors under one contract, with one site team answering for all of it.</p>
+    </div></div></article>
+    <article class="beat" id="s-roof"><div class="wrap"><div class="copy">
+      <h3>Rooftop storeys</h3>
+      <p>We check what the existing frame can carry, then add lightweight floors above it.</p>
+    </div></div></article>
+    <article class="beat" id="s-facade"><div class="wrap"><div class="copy">
+      <h3>New facades</h3>
+      <p>The frame stays. We replace tired cladding with new glass, insulation and panels.</p>
+    </div></div></article>
+    <article class="beat" id="s-fit"><div class="wrap"><div class="copy">
+      <h3>Interior fit-out</h3>
+      <p>Partitions, services, floors and joinery, planned storey by storey.</p>
+    </div></div></article>
+  </div>
+
+  <div id="projects" data-tone="dark">
+    <article class="beat project" id="p-court"><div class="wrap"><div class="copy">
+      <h2 class="sr">Concept projects</h2>
+      <h3 class="stretch">Tern Court</h3>
+      <p>A concept for five narrow townhouses with steep roofs and front doors on the street.</p>
+      <ul class="specs"><li>Housing</li><li>5 homes</li></ul>
+    </div></div></article>
+    <article class="beat project" id="p-hall"><div class="wrap"><div class="copy">
+      <h3 class="stretch">Saltmarsh Hall</h3>
+      <p>A concept for a concert hall under five concrete vaults. The tallest one holds the stage.</p>
+      <ul class="specs"><li>Culture</li><li>5 vaults</li></ul>
+    </div></div></article>
+    <article class="beat project" id="p-library"><div class="wrap"><div class="copy">
+      <h3 class="stretch">Orchard Library</h3>
+      <p>A concept for a round library. Each floor steps back to leave a reading terrace outside.</p>
+      <ul class="specs"><li>Education</li><li>4 floors</li></ul>
+    </div></div></article>
+  </div>
+
+  <section class="brief" id="brief" data-tone="dark">
+    <div class="wrap">
+      <div class="sheet">
+        <h2>The next plot is yours</h2>
+        <form id="briefForm">
+          <fieldset>
+            <legend>Building type</legend>
+            <div class="types">
+              <label><input type="radio" id="t-homes" name="type" value="Homes"><span>Homes</span></label>
+              <label><input type="radio" id="t-work" name="type" value="Workplace" checked><span>Workplace</span></label>
+              <label><input type="radio" id="t-culture" name="type" value="Culture"><span>Culture</span></label>
+              <label><input type="radio" id="t-school" name="type" value="Education"><span>Education</span></label>
+            </div>
+          </fieldset>
+          <div>
+            <div class="row"><label class="field" for="storeys">Storeys</label><output id="storeysOut" for="storeys">6 storeys, about 21.6 m</output></div>
+            <input type="range" id="storeys" min="2" max="12" value="6">
+          </div>
+          <div>
+            <label class="field" for="notes">Site and timing</label>
+            <textarea id="notes" placeholder="Where is the site, and when would you like to start?"></textarea>
+          </div>
+          <button class="btn" type="submit">Copy my brief</button>
+          <textarea id="fallback" aria-label="Your brief" readonly hidden></textarea>
+          <p class="status" id="status" role="status">Copy the brief, then email it to <span class="mail">build@tarnholt.example</span></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="footer" data-tone="light" data-opaque>
+  <div class="wrap">
+    <div class="foot-word" aria-hidden="true">Tarnholt</div>
+    <div class="foot-row">
+      <p>Tarnholt is a fictional company. The buildings, programme and contact address on this site are examples.</p>
+      <a class="text-link" href="#home">Back to the top</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const mix = (a, b, t) => a + (b - a) * t;
+  const smooth = t => { t = clamp(t); return t * t * (3 - 2 * t); };
+  const easeOut = t => 1 - Math.pow(1 - clamp(t), 3);
+  const brief = { type: 'Workplace', storeys: 6 };
+  let wake = () => {};
+
+  /* ---------- Brief form ---------- */
+  const form = $('briefForm');
+  function readBrief() {
+    brief.type = form.elements.type.value;
+    brief.storeys = Number($('storeys').value);
+    $('storeysOut').textContent = `${brief.storeys} storeys, about ${(brief.storeys * 3.6).toFixed(1)} m`;
+    wake(true);
+  }
+  form.addEventListener('input', readBrief);
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const notes = $('notes').value.trim();
+    const text = `Building type: ${brief.type}\nStoreys: ${brief.storeys} (about ${(brief.storeys * 3.6).toFixed(1)} m)\nSite and timing: ${notes || 'To discuss'}`;
+    const status = $('status'), box = $('fallback');
+    try {
+      await navigator.clipboard.writeText(text);
+      box.hidden = true;
+      status.innerHTML = 'Brief copied. Paste it into an email to <span class="mail">build@tarnholt.example</span>';
+    } catch (err) {
+      box.hidden = false; box.value = text; box.focus(); box.select();
+      status.textContent = 'Your browser blocked copying. The brief is selected above, so you can copy it yourself.';
+    }
+  });
+
+  /* ---------- Type and programme motion ---------- */
+  if (window.gsap && window.ScrollTrigger && !reduced) {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.fromTo('#title', { '--w': 66 }, { '--w': 100, duration: 1.8, ease: 'power3.out' });
+    document.querySelectorAll('.chapter').forEach(s => {
+      gsap.fromTo(s.querySelector('.word'), { '--w': 62 }, { '--w': 125, ease: 'none',
+        scrollTrigger: { trigger: s.querySelector('.track'), start: 'top 85%', end: 'bottom bottom', scrub: true } });
+    });
+    gsap.from('.bar', { scaleX: 0, ease: 'none', stagger: .35, duration: 1,
+      scrollTrigger: { trigger: '.gantt', start: 'top 85%', end: 'bottom 70%', scrub: .4 } });
+    document.querySelectorAll('.stretch').forEach(el => {
+      gsap.fromTo(el, { '--w': 62 }, { '--w': 108, ease: 'none',
+        scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 35%', scrub: true } });
+    });
+    gsap.fromTo('.foot-word', { '--w': 62 }, { '--w': 118, ease: 'none',
+      scrollTrigger: { trigger: '#footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+    if (document.fonts) document.fonts.ready.then(() => ScrollTrigger.refresh());
+  }
+
+  /* ---------- 3D scene ---------- */
+  function fail() { document.documentElement.classList.add('no-gl'); }
+  if (!window.THREE) { fail(); toneOnly(); return; }
+  let renderer;
+  const small = Math.min(innerWidth, innerHeight) < 700;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas: $('scene'), antialias: true, powerPreference: 'high-performance' });
+  } catch (e) { fail(); toneOnly(); return; }
+
+  function toneOnly() {
+    const update = () => {
+      const tone = sectionTone(), r = $('programme').getBoundingClientRect();
+      $('top').dataset.tone = tone;
+      document.documentElement.style.setProperty('--head', r.top <= 38 && r.bottom > 38 ? 'var(--crane)' : tone === 'light' ? 'var(--night)' : 'var(--sky)');
+    };
+    addEventListener('scroll', update, { passive: true }); update();
+  }
+  function sectionTone() {
+    let tone = 'dark';
+    document.querySelectorAll('[data-tone]:not(.top):not(.staff)').forEach(s => {
+      const r = s.getBoundingClientRect();
+      if (r.top <= 38 && r.bottom > 38) tone = s.dataset.tone;
+    });
+    return tone;
+  }
+
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(30, 1, 1, 700);
+  const C = h => new THREE.Color(h);
+  const DAY = C('#c6d9e2'), DUSK = C('#d7a08f'), NIGHT = C('#0c1f2c');
+  scene.background = DAY.clone();
+  scene.fog = new THREE.Fog(DAY.clone(), 90, 270);
+
+  // Small sky dome, baked into reflections for the glass.
+  {
+    const envScene = new THREE.Scene();
+    envScene.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), new THREE.ShaderMaterial({
+      side: THREE.BackSide,
+      vertexShader: 'varying vec3 p; void main(){ p = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: 'varying vec3 p; void main(){ float h = p.y; vec3 c = mix(vec3(.86,.92,.94), vec3(.27,.48,.62), smoothstep(0.0,.75,h)); c = mix(vec3(.38,.43,.43), c, smoothstep(-.12,.04,h)); gl_FragColor = vec4(c,1.0); }'
+    })));
+    const pm = new THREE.PMREMGenerator(renderer);
+    scene.environment = pm.fromScene(envScene, .02).texture;
+    pm.dispose();
+  }
+
+  const hemi = new THREE.HemisphereLight('#e9f5fb', '#8c9a92', 1.25);
+  const sun = new THREE.DirectionalLight('#fff0d4', 2.5);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
+  Object.assign(sun.shadow.camera, { left: -52, right: 52, top: 62, bottom: -42, near: 10, far: 220 });
+  sun.shadow.bias = -.0004; sun.shadow.normalBias = .06;
+  scene.add(hemi, sun, sun.target);
+
+  const mats = [];
+  const M = (color, roughness = .8, metalness = 0) => {
+    const m = new THREE.MeshStandardMaterial({ color, roughness, metalness, envMapIntensity: .45 });
+    m.userData.env = metalness > .3 ? 1.1 : .45; mats.push(m); return m;
+  };
+  const mat = {
+    ground: M('#a9bdc2', 1), soil: M('#80695a', 1), road: M('#627982', 1), pave: M('#c9d2d0', 1), mark: M('#edf2f2', 1),
+    concrete: M('#e3e6e0', .85), core: M('#b9c2c1', .9), pile: M('#cfd4d0', .9), glass: M('#5d8798', .14, .62),
+    fin: M('#4c8c7c', .48, .25), timber: M('#c99a63', .7), crane: M('#f5bd1f', .5, .1), dark: M('#17343f', .7),
+    leaf: M('#54806a', .95), trunk: M('#5d4e45', 1), context: M('#b4c9d1', 1), brick: M('#ad6658', .9), blue: M('#597f93', .85), cream: M('#e8e5d8', .9)
+  };
+  const lampMat = new THREE.MeshBasicMaterial({ color: '#ffcf7a', toneMapped: false });
+  const box = new THREE.BoxGeometry(1, 1, 1);
+  const tmpM = new THREE.Matrix4(), tmpP = new THREE.Vector3(), tmpQ = new THREE.Quaternion(), tmpS = new THREE.Vector3();
+
+  let seed = 41;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+  function instances(geo, material, list, parent = scene, shadow = true) {
+    const mesh = new THREE.InstancedMesh(geo, material, Math.max(1, list.length));
+    mesh.frustumCulled = false;
+    mesh.castShadow = shadow; mesh.receiveShadow = shadow;
+    list.forEach((it, i) => {
+      tmpP.set(...it.p); tmpS.set(...it.s);
+      tmpQ.identity(); if (it.q) tmpQ.copy(it.q);
+      mesh.setMatrixAt(i, tmpM.compose(tmpP, tmpQ, tmpS));
+    });
+    mesh.count = list.length;
+    parent.add(mesh);
+    return mesh;
+  }
+
+  /* Ground, pit and street */
+  const PIT_W = 19, PIT_D = 13, PIT_H = 4.2;
+  {
+    const s = new THREE.Shape();
+    s.moveTo(-700, -700); s.lineTo(900, -700); s.lineTo(900, 700); s.lineTo(-700, 700); s.closePath();
+    const h = new THREE.Path();
+    h.moveTo(-PIT_W / 2, -PIT_D / 2); h.lineTo(-PIT_W / 2, PIT_D / 2); h.lineTo(PIT_W / 2, PIT_D / 2); h.lineTo(PIT_W / 2, -PIT_D / 2); h.closePath();
+    s.holes.push(h);
+    const g = new THREE.ShapeGeometry(s); g.rotateX(-Math.PI / 2);
+    const mesh = new THREE.Mesh(g, mat.ground); mesh.receiveShadow = true; scene.add(mesh);
+    instances(box, mat.soil, [
+      { p: [-PIT_W / 2 - .25, -PIT_H / 2 - .05, 0], s: [.5, PIT_H, PIT_D + 1] },
+      { p: [PIT_W / 2 + .25, -PIT_H / 2 - .05, 0], s: [.5, PIT_H, PIT_D + 1] },
+      { p: [0, -PIT_H / 2 - .05, -PIT_D / 2 - .25], s: [PIT_W, PIT_H, .5] },
+      { p: [0, -PIT_H / 2 - .05, PIT_D / 2 + .25], s: [PIT_W, PIT_H, .5] }
+    ]);
+    const flat = (x, z, w, d, m, y) => {
+      const p = new THREE.Mesh(new THREE.PlaneGeometry(w, d), m);
+      p.rotation.x = -Math.PI / 2; p.position.set(x, y, z); p.receiveShadow = true; scene.add(p);
+    };
+    flat(100, 20, 900, 8, mat.road, .06);
+    flat(100, 14, 900, 3.2, mat.pave, .08);
+    flat(100, 25.6, 900, 2.4, mat.pave, .08);
+    const dashes = [];
+    for (let x = -120; x < 420; x += 6) dashes.push({ p: [x, .09, 20], s: [2.4, .04, .16] });
+    instances(box, mat.mark, dashes, scene, false);
+  }
+  const pitFloor = new THREE.Mesh(new THREE.PlaneGeometry(PIT_W, PIT_D), mat.soil);
+  pitFloor.rotation.x = -Math.PI / 2; pitFloor.receiveShadow = true; scene.add(pitFloor);
+
+  /* Quiet city massing behind the street */
+  {
+    const list = [];
+    for (let x = -150; x < 420; x += 17) for (let z = -48; z > -170; z -= 22) {
+      if (rnd() < .28) continue;
+      const h = 4 + rnd() * rnd() * 24;
+      list.push({ p: [x + rnd() * 5, h / 2, z - rnd() * 6], s: [8 + rnd() * 6, h, 8 + rnd() * 8] });
+    }
+    instances(box, mat.context, list, scene, false);
+  }
+
+  /* The main building is a list of parts. Each part knows when it arrives. */
+  const FH = 3.6, FLOORS = 9, SET = 6;
+  const parts = {};
+  const add = (kind, it) => (parts[kind] = parts[kind] || []).push(it);
+  const plate = f => f < SET ? { w: 18, d: 12, x: 0, z: 0 } : { w: 12, d: 10, x: -3, z: -1 };
+
+  for (let ix = 0; ix < 5; ix++) for (let iz = 0; iz < 4; iz++) {
+    const x = -8 + ix * 4, z = -5 + iz * 10 / 3, d = (ix * 4 + iz) / 20 * .12;
+    add('pile', { p: [x, -8, z], s: [.75, 9, .75], t: [.28 + d, .5 + d], from: [0, 15, 0], f: 0 });
+    add('concrete', { p: [x, -4, z], s: [.5, 3.8, .5], t: [.74, .88], grow: true, f: 0 });
+  }
+  add('concrete', { p: [0, -4.25, 0], s: [18.8, .4, 12.8], t: [.62, .76], grow: true, f: 0 });
+  [[-9.2, 0, .3, 12.6], [9.2, 0, .3, 12.6], [0, -6.2, 18.6, .3], [0, 6.2, 18.6, .3]].forEach(w =>
+    add('core', { p: [w[0], -4, w[1]], s: [w[2], 3.9, w[3]], t: [.7, .88], grow: true, f: 0 }));
+  add('concrete', { p: [0, -.05, 0], s: [19.4, .36, 13.4], t: [.86, 1], from: [0, 12, 0], f: 0 });
+
+  for (let f = 0; f < FLOORS; f++) {
+    const P = plate(f), y = f * FH + .13, t = 1.06 + f / FLOORS * .82;
+    add('core', { p: [-3, y, -1.6], s: [4.4, FH, 4], t: [Math.max(1, t - .13), t], grow: true, f });
+    const nx = f < SET ? 5 : 4, nz = 3;
+    for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
+      const x = P.x - P.w / 2 + .9 + i * (P.w - 1.8) / (nx - 1), z = P.z - P.d / 2 + .9 + j * (P.d - 1.8) / (nz - 1);
+      add('concrete', { p: [x, y, z], s: [.42, FH - .3, .42], t: [t, t + .07], grow: true, f });
+    }
+    add('concrete', { p: [P.x, (f + 1) * FH - .03, P.z], s: [P.w + .7, .34, P.d + .7], t: [t + .04, t + .13], from: [0, 13, 0], f: f + 1, stay: f + 1 === SET });
+    if (f === SET) add('concrete', { p: [P.x, y + .06, P.z], s: [P.w + .5, .2, P.d + .5], t: [t - .02, t + .05], grow: true, f });
+
+    add('timber', { p: [P.x, y + .02, P.z], s: [P.w - .8, .07, P.d - .8], t: [3, 3.2], grow: true, f });
+    for (let k = 0; k < 4; k++) {
+      const x = P.x - P.w / 2 + 2 + k * (P.w - 4) / 3;
+      if (k % 2) add('partition', { p: [x, y, P.z + P.d / 4], s: [.14, 2.7, P.d / 2 - 1.2], t: [3, 3.25], grow: true, f });
+      add('joinery', { p: [x + .9, y, P.z + P.d / 4 + (k % 2)], s: [1.5, .8, .8], t: [3.05, 3.3], grow: true, f });
+      add('joinery', { p: [P.x + P.w / 2 - 1.4, y, P.z - P.d / 2 + 1.6 + k * 2], s: [.8, .8, 1.3], t: [3.05, 3.3], grow: true, f });
+    }
+
+    const tf = 2 + f / FLOORS * .8;
+    [[0, 1], [1, 0], [0, -1], [-1, 0]].forEach((n, side) => {
+      const along = n[0] ? P.d : P.w, half = n[0] ? P.w / 2 : P.d / 2;
+      const put = (kind, u, out, thick, wide, high, yy, time, extra) => add(kind, Object.assign({
+        p: n[0] ? [P.x + n[0] * (half + out), yy, P.z + u] : [P.x + u, yy, P.z + n[1] * (half + out)],
+        s: n[0] ? [thick, high, wide] : [wide, high, thick],
+        t: time, from: [n[0] * 9, 2, n[1] * 9], n, f
+      }, extra || {}));
+      const count = Math.round(along / 2), step = along / count;
+      for (let i = 0; i < count; i++) {
+        const u = -along / 2 + step * (i + .5), d = (i / count + side) / 4 * .06;
+        put('glass', u, -.02, .1, step - .08, 3.2, y + 1.62, [tf + d, tf + d + .1]);
+        if (rnd() < .6) put('lamp', u, .05, .04, step - .3, 2.9, y + 1.62, [3, 3.01], { lamp: rnd(), from: [0, 0, 0] });
+      }
+      const fins = Math.round(along / .75);
+      for (let i = 0; i <= fins; i++) {
+        if ((i * 7 + f * 3) % 5 > 2 && i !== 0 && i !== fins) continue;
+        const d = (i / fins + side) / 4 * .06;
+        put('fin', -along / 2 + i * along / fins, .36, .55, .13, FH - .28, y + 1.62, [tf + .05 + d, tf + .17 + d]);
+      }
+    });
+  }
+  const roofY = FLOORS * FH + .14;
+  add('dark', { p: [-4.5, roofY, -2], s: [5, 1.8, 3.6], t: [2.82, 2.95], grow: true, f: 9 });
+  for (let i = 0; i < 4; i++) add('dark', { p: [.2, roofY + .25, -4.4 + i * 2.1], s: [4.2, .12, 1.5], t: [2.86, 3], from: [0, 8, 0], f: 9 });
+  for (let i = 0; i < 5; i++) {
+    const x = 5 + (i % 2) * 2.2, z = -4.5 + i * 2.2, y = SET * FH + .14;
+    add('planter', { p: [x, y, z], s: [1.2, .6, 1.2], t: [3.1, 3.3], grow: true, f: SET, stay: true });
+    add('leafMain', { p: [x, y + 1.6, z], s: [1.1, 1.3, 1.1], t: [3.2, 3.5], f: SET, stay: true, from: [0, -1, 0] });
+  }
+  for (let i = 0; i < 10; i++) {
+    const x = -24 + i * 5.2, z = 12.4;
+    add('trunkMain', { p: [x, 0, z], s: [.22, 2.4, .22], t: [3.1 + i * .02, 3.35 + i * .02], grow: true, f: 0 });
+    add('leafMain', { p: [x, 3.6, z], s: [1.5, 1.9, 1.5], t: [3.2 + i * .02, 3.5 + i * .02], from: [0, -2, 0], f: 0 });
+  }
+
+  const leafGeo = new THREE.IcosahedronGeometry(1, 2);
+  const kinds = {
+    pile: [new THREE.CylinderGeometry(.5, .5, 1, 14), mat.pile], concrete: [box, mat.concrete], core: [box, mat.core], glass: [box, mat.glass],
+    fin: [box, mat.fin], lamp: [box, lampMat], timber: [box, mat.timber], partition: [box, mat.cream], joinery: [box, mat.blue],
+    dark: [box, mat.dark], planter: [box, mat.concrete], leafMain: [leafGeo, mat.leaf], trunkMain: [box, mat.trunk]
+  };
+  const meshes = {};
+  Object.keys(parts).forEach(k => {
+    meshes[k] = instances(kinds[k][0], kinds[k][1], parts[k], scene, k !== 'lamp');
+    meshes[k].instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  });
+
+  function assemble(S) {
+    for (const kind in parts) {
+      const list = parts[kind], mesh = meshes[kind];
+      for (let i = 0; i < list.length; i++) {
+        const it = list[i];
+        const raw = clamp((S.build - it.t[0]) / (it.t[1] - it.t[0]));
+        const k = easeOut(raw);
+        let show = raw <= 0 ? 0 : it.grow ? 1 : Math.min(1, raw * 4);
+        if (it.lamp !== undefined) show *= smooth((S.night - .3 - it.lamp * .55) / .15);
+        if (it.n) show *= 1 - S.bare;
+        const away = 1 - k;
+        let x = it.p[0], y = it.p[1], z = it.p[2];
+        if (it.from) { x += it.from[0] * away; y += it.from[1] * away; z += it.from[2] * away; }
+        if (it.n) { x += it.n[0] * S.skin * 6; z += it.n[1] * S.skin * 6; }
+        y += S.exp * it.f * 2.5;
+        if (it.f >= SET && !it.stay) y += S.lift * 8;
+        const sy = it.grow ? it.s[1] * Math.max(k, .0001) : it.s[1] * show;
+        if (it.grow) y += sy / 2;
+        const visible = show > .001 ? show : 0;
+        tmpP.set(x, y, z);
+        tmpS.set(it.s[0] * visible, visible ? sy : 0, it.s[2] * visible);
+        tmpQ.identity();
+        mesh.setMatrixAt(i, tmpM.compose(tmpP, tmpQ, tmpS));
+      }
+      mesh.instanceMatrix.needsUpdate = true;
+    }
+    pitFloor.position.y = -PIT_H * smooth(S.build / .3) + .02;
+  }
+
+  /* Tower crane */
+  const crane = new THREE.Group(), slew = new THREE.Group();
+  const up = new THREE.Vector3(0, 1, 0);
+  const bar = (a, b, t = .13) => {
+    const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), D = B.clone().sub(A), L = D.length();
+    return { p: A.add(B).multiplyScalar(.5).toArray(), s: [t, L, t], q: new THREE.Quaternion().setFromUnitVectors(up, D.normalize()) };
+  };
+  {
+    const mast = [], H = 45, r = .85, st = 2.5;
+    const corners = [[-r, -r], [r, -r], [r, r], [-r, r]];
+    corners.forEach(c => mast.push(bar([c[0], 0, c[1]], [c[0], H, c[1]], .2)));
+    for (let y = 0, n = 0; y < H; y += st, n++) corners.forEach((c, i) => {
+      const d = corners[(i + 1) % 4], a = n % 2 ? c : d, b = n % 2 ? d : c;
+      mast.push(bar([c[0], y, c[1]], [d[0], y, d[1]], .1), bar([a[0], y, a[1]], [b[0], y + st, b[1]], .1));
+    });
+    instances(box, mat.crane, mast, crane);
+    const jib = [];
+    const truss = (x0, x1, step) => {
+      const dir = Math.sign(x1 - x0);
+      jib.push(bar([x0, 0, -.6], [x1, 0, -.6], .16), bar([x0, 0, .6], [x1, 0, .6], .16), bar([x0, 1.4, 0], [x1, 1.1, 0], .16));
+      for (let x = x0; dir > 0 ? x < x1 - .1 : x > x1 + .1; x += step * dir) {
+        const m = x + step * dir / 2, e = x + step * dir;
+        [-.6, .6].forEach(z => jib.push(bar([x, 0, z], [m, 1.25, 0], .08), bar([m, 1.25, 0], [e, 0, z], .08)));
+        jib.push(bar([x, 0, -.6], [x, 0, .6], .08));
+      }
+    };
+    truss(1, 31, 2); truss(-1, -11, 2);
+    jib.push(bar([-.6, 0, -.6], [0, 7, 0], .18), bar([.6, 0, .6], [0, 7, 0], .18), bar([0, 7, 0], [21, 1.2, 0], .07), bar([0, 7, 0], [-10, 1.2, 0], .07));
+    instances(box, mat.crane, jib, slew);
+    instances(box, mat.dark, [{ p: [-9.6, -.8, 0], s: [2.4, 2.4, 1.5] }, { p: [1.3, -1, 1.4], s: [1.5, 1.9, 1.3] }], slew);
+    slew.position.y = H;
+    crane.position.set(-13.2, 0, -8.5);
+    crane.add(slew); scene.add(crane);
+  }
+  const cable = new THREE.Mesh(box, mat.dark), load = new THREE.Mesh(box, mat.concrete);
+  load.castShadow = true; load.scale.set(3.4, .35, 1.8);
+  slew.add(cable, load);
+
+  function moveCrane(S) {
+    const present = smooth(S.build / .25) * (1 - smooth((S.build - 3) / .45)) * (1 - S.away);
+    crane.visible = present > .005;
+    crane.position.y = -58 * (1 - present);
+    slew.rotation.y = -.5 + Math.sin(S.build * 5.2) * .62;
+    const reach = 17 + Math.cos(S.build * 7.4) * 7;
+    const top = S.build < 1 ? 5 : mix(6, 37, clamp((S.build - 1) / .95));
+    const drop = Math.max(3.5, 45 - top - 3 - Math.sin(S.build * 14) * 1.6);
+    cable.scale.set(.07, drop, .07); cable.position.set(reach, -drop / 2, 0);
+    load.position.set(reach, -drop, 0);
+  }
+
+  /* Street life */
+  {
+    const trunk = [], leaf = [], people = [], taken = [75, 150, 225, 300];
+    for (let x = 38; x < 345; x += 8.5) {
+      const h = .8 + rnd() * .4;
+      if (taken.some(t => Math.abs(t - x) < 5)) continue;
+      trunk.push({ p: [x, 1.2, 12.6], s: [.22, 2.4, .22] });
+      leaf.push({ p: [x, 3.7 * h, 12.6], s: [1.5 * h, 1.9 * h, 1.5 * h] });
+    }
+    const heads = [];
+    for (let i = 0; i < 50; i++) {
+      const x = -30 + rnd() * 370, z = rnd() < .65 ? 13.2 + rnd() * 2 : 25.1 + rnd();
+      people.push({ p: [x, .75, z], s: [1, 1, 1] }); heads.push({ p: [x, 1.66, z], s: [1, 1, 1] });
+    }
+    instances(box, mat.trunk, trunk); instances(leafGeo, mat.leaf, leaf);
+    instances(new THREE.CylinderGeometry(.24, .1, 1.35, 8), mat.dark, people.filter((_, i) => i % 3));
+    instances(new THREE.CylinderGeometry(.24, .1, 1.35, 8), mat.brick, people.filter((_, i) => !(i % 3)));
+    instances(new THREE.SphereGeometry(.15, 10, 8), mat.timber, heads);
+  }
+
+  /* Concept buildings along the street */
+  const street = [];
+  const site = (x, height) => { const g = new THREE.Group(); g.position.x = x; scene.add(g); street.push({ g, x, height }); return g; };
+  const solid = (geo, m, parent, x = 0, y = 0, z = 0) => {
+    const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; parent.add(o); return o;
+  };
+
+  { // Tern Court
+    const g = site(75, 18), wins = [], doors = [], frames = [];
+    const colours = [mat.brick, mat.cream, mat.fin, mat.cream, mat.blue];
+    for (let i = 0; i < 5; i++) {
+      const w = 6, wall = 8.2 + (i % 2) * 1.2, ridge = wall + 5, x = -12.4 + i * 6.2, depth = 11 + (i % 2);
+      const s = new THREE.Shape();
+      s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(w / 2, wall); s.lineTo(0, ridge); s.lineTo(-w / 2, wall); s.closePath();
+      solid(new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: false }), colours[i], g, x, 0, -5.5);
+      const front = -5.5 + depth, slope = Math.hypot(w / 2, 5), ang = Math.atan2(5, w / 2);
+      [-1, 1].forEach(k => {
+        const r = solid(new THREE.BoxGeometry(slope + .25, .22, depth + .5), mat.dark, g, x + k * w / 4, (wall + ridge) / 2 + .1, -5.5 + depth / 2);
+        r.rotation.z = -k * ang;
+      });
+      for (let f = 0; f < 2; f++) [-1.35, 1.35].forEach(dx => {
+        frames.push({ p: [x + dx, 4.9 + f * 2.9, front + .03], s: [1.65, 2.15, .1] });
+        wins.push({ p: [x + dx, 4.9 + f * 2.9, front + .07], s: [1.35, 1.85, .1] });
+      });
+      wins.push({ p: [x + 1.2, 1.65, front + .07], s: [2.1, 2, .1] }, { p: [x, wall + 1.9, front + .07], s: [1, 1.6, .1] });
+      doors.push({ p: [x - 1.6, 1.25, front + .08], s: [1.1, 2.5, .12] }, { p: [x - 1.6, .12, front + .7], s: [1.8, .24, 1.3] });
+    }
+    instances(box, mat.mark, frames, g); instances(box, mat.glass, wins, g); instances(box, mat.dark, doors, g);
+  }
+  { // Saltmarsh Hall
+    const g = site(150, 18), mull = [];
+    const radii = [3, 4, 5, 4, 3], heights = [5, 7.5, 10.5, 7.5, 5];
+    let x = -radii.reduce((a, b) => a + b, 0);
+    radii.forEach((r, i) => {
+      x += r;
+      const h = heights[i], t = .5, depth = 15 + r, ri = r - t;
+      const s = new THREE.Shape();
+      s.moveTo(-r, 0); s.lineTo(-r, h); s.absarc(0, h, r, Math.PI, 0, true); s.lineTo(r, 0); s.lineTo(ri, 0); s.lineTo(ri, h);
+      s.absarc(0, h, ri, 0, Math.PI, false); s.lineTo(-ri, 0); s.closePath();
+      const z0 = -10;
+      solid(new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: false, curveSegments: 36 }), mat.concrete, g, x, 0, z0);
+      const a = new THREE.Shape();
+      a.moveTo(-ri, 0); a.lineTo(-ri, h); a.absarc(0, h, ri, Math.PI, 0, true); a.lineTo(ri, 0); a.closePath();
+      solid(new THREE.ExtrudeGeometry(a, { depth: .2, bevelEnabled: false, curveSegments: 36 }), mat.glass, g, x, 0, z0 + depth - 2.2);
+      for (let u = -ri + 1; u < ri - .5; u += 1) {
+        const top = h + Math.sqrt(Math.max(0, ri * ri - u * u));
+        mull.push({ p: [x + u, top / 2, z0 + depth - 1.95], s: [.12, top, .24] });
+      }
+      x += r;
+    });
+    instances(box, mat.fin, mull, g);
+    solid(new THREE.BoxGeometry(40, .4, 22), mat.pave, g, 0, .05, 0);
+  }
+  { // Orchard Library
+    const g = site(225, 20), fins = [], lv = [], tr = [];
+    const R = [11.5, 9.8, 8, 6.2];
+    R.forEach((r, i) => {
+      const y = i * 4.1;
+      solid(new THREE.CylinderGeometry(r - .8, r - .8, 3.7, 72), mat.glass, g, 0, y + 1.9, 0);
+      solid(new THREE.CylinderGeometry(r + .5, r + .5, .42, 96), mat.cream, g, 0, y + 3.95, 0);
+      const n = Math.round(r * 6.2);
+      for (let k = 0; k < n; k++) {
+        const a = k / n * Math.PI * 2;
+        fins.push({ p: [Math.sin(a) * (r - .35), y + 1.9, Math.cos(a) * (r - .35)], s: [.14, 3.7, .7], q: new THREE.Quaternion().setFromAxisAngle(up, a) });
+      }
+      if (i < 3) for (let k = 0; k < 9; k++) {
+        const a = k / 9 * Math.PI * 2 + i, rr = r - .4;
+        tr.push({ p: [Math.sin(a) * rr, y + 4.5, Math.cos(a) * rr], s: [.14, .8, .14] });
+        lv.push({ p: [Math.sin(a) * rr, y + 5.1, Math.cos(a) * rr], s: [.6, .7, .6] });
+      }
+    });
+    instances(box, mat.timber, fins, g); instances(box, mat.trunk, tr, g); instances(leafGeo, mat.leaf, lv, g);
+    solid(new THREE.ConeGeometry(4.2, 2.4, 48), mat.glass, g, 0, 17.6, 0);
+  }
+
+  /* The visitor's plot */
+  const plot = new THREE.Group(); plot.position.x = 300; scene.add(plot);
+  const plotB = new THREE.Group(); plot.add(plotB);
+  const MAXF = 12, CW = 15, CD = 10;
+  const own = { slab: [], glass: [], fin: [] };
+  for (let f = 0; f < MAXF; f++) {
+    const y = f * FH + .2;
+    own.slab.push({ f, p: [0, y + FH - .17, 0], s: [CW + .8, .34, CD + .8] });
+    own.glass.push({ f, p: [0, y + 1.63, 0], s: [CW - .3, FH - .34, CD - .3] });
+    [[CW, CD, 0], [CD, CW, 1]].forEach(([len, dep, turn]) => [-1, 1].forEach(k => {
+      const n = Math.round(len / 1.05);
+      for (let i = 0; i <= n; i++) {
+        if ((i + f) % 4 === 3 && i !== n) continue;
+        const u = -len / 2 + i * len / n, v = k * (dep / 2 + .12);
+        own.fin.push({ f, p: turn ? [v, y + 1.63, u] : [u, y + 1.63, v], s: turn ? [.5, FH - .34, .18] : [.18, FH - .34, .5] });
+      }
+    }));
+  }
+  const ownFin = M('#4c8c7c', .55, .1);
+  const ownMesh = {
+    slab: instances(box, mat.concrete, own.slab, plotB), glass: instances(box, mat.glass, own.glass, plotB), fin: instances(box, ownFin, own.fin, plotB)
+  };
+  instances(box, mat.pave, [{ p: [0, .1, 0], s: [28, .2, 19] }], plot);
+  {
+    const edge = [];
+    for (let x = -14; x <= 14; x += 2) edge.push({ p: [x, .75, -9.5], s: [1.85, 1.3, .12] });
+    for (let z = -9; z <= 8; z += 2) edge.push({ p: [-14, .75, z], s: [.12, 1.3, 1.85] }, { p: [14, .75, z], s: [.12, 1.3, 1.85] });
+    instances(box, mat.crane, edge, plot);
+  }
+  const looks = {
+    Homes: { x: .85, z: .95, c: C('#ad6658') }, Workplace: { x: 1.08, z: 1.05, c: C('#4c8c7c') },
+    Culture: { x: 1.18, z: 1.32, c: C('#e8e5d8') }, Education: { x: 1.42, z: .92, c: C('#c99a63') }
+  };
+  const ownFloors = new Float32Array(MAXF);
+  function movePlot(S, dt) {
+    const near = Math.abs(S.tx - 300) < 38;
+    let moving = false;
+    for (let f = 0; f < MAXF; f++) {
+      const goal = near && f < brief.storeys ? 1 : 0;
+      const ready = goal ? (f === 0 || ownFloors[f - 1] > .35) : (f === MAXF - 1 || ownFloors[f + 1] < .65);
+      if (ready && ownFloors[f] !== goal) {
+        ownFloors[f] = reduced ? goal : goal ? Math.min(1, ownFloors[f] + dt * 3.2) : Math.max(0, ownFloors[f] - dt * 5);
+        moving = true;
+      }
+    }
+    const L = looks[brief.type] || looks.Workplace, e = reduced ? 1 : 1 - Math.exp(-dt * 7);
+    if (Math.abs(plotB.scale.x - L.x) + Math.abs(plotB.scale.z - L.z) > .002) {
+      plotB.scale.x = mix(plotB.scale.x, L.x, e); plotB.scale.z = mix(plotB.scale.z, L.z, e);
+      ownFin.color.lerp(L.c, e); moving = true;
+    }
+    if (moving) for (const k in own) {
+      own[k].forEach((it, i) => {
+        const raw = ownFloors[it.f], a = easeOut(raw), v = raw > 0 ? Math.min(1, raw * 4) : 0;
+        tmpP.set(it.p[0], it.p[1] + (1 - a) * 12, it.p[2]); tmpQ.identity(); tmpS.set(it.s[0] * v, it.s[1] * v, it.s[2] * v);
+        ownMesh[k].setMatrixAt(i, tmpM.compose(tmpP, tmpQ, tmpS));
+      });
+      ownMesh[k].instanceMatrix.needsUpdate = true;
+    }
+    return moving;
+  }
+  for (const k in own) { own[k].forEach((it, i) => ownMesh[k].setMatrixAt(i, tmpM.makeScale(0, 0, 0))); }
+
+  /* ---------- Scroll keyframes ---------- */
+  const base = { az: .6, el: .16, dist: 100, tx: 0, ty: 18, ox: .2, build: 4, night: 0, lift: 0, skin: 0, exp: 0, bare: 0, away: 0 };
+  let stops = [], W = 0, H = 0, portrait = false;
+  function measure() {
+    const V = innerHeight, sy = scrollY, list = [];
+    const top = id => $(id).getBoundingClientRect().top + sy;
+    const bottom = id => $(id).getBoundingClientRect().bottom + sy;
+    const centre = id => (top(id) + bottom(id)) / 2 - V / 2;
+    const at = (y, o) => list.push({ y, s: Object.assign({}, base, o) });
+    at(0, { build: 2.6, az: .62, el: .13, dist: 120, ty: 27.5, ox: .21 });
+    at(top('ground') - V * .1, { build: .02, az: .78, el: .62, dist: 60, ty: -1 });
+    at(bottom('ground') - V, { build: 1, az: 1.0, el: .5, dist: 62, ty: 0 });
+    at(top('frame') - V * .1, { build: 1, az: .95, el: .36, dist: 72, ty: 8 });
+    at(bottom('frame') - V, { build: 2, az: .42, el: .12, dist: 104, ty: 21 });
+    at(top('skin') - V * .1, { build: 2, az: .5, el: .08, dist: 68, ty: 12 });
+    at(bottom('skin') - V * 1.4, { build: 3, az: .82, el: .2, dist: 92, ty: 18 });
+    at(top('light') - V * .7, { build: 3, az: .78, el: .17, dist: 92, ty: 17 });
+    at(top('light') - V * .08, { build: 3.6, az: .58, el: .11, dist: 90, ty: 16, night: 1 });
+    at(bottom('light') - V, { build: 4, az: .25, el: .1, dist: 84, ty: 15, night: 1 });
+    at(top('programme') + V * .03, { az: .2, el: .1, dist: 84, ty: 15, night: 1 });
+    at(bottom('programme') - V * 1.03, { az: .7, el: .3, dist: 100, ty: 16, away: 1 });
+    at(centre('servicesIntro'), { az: .66, el: .28, dist: 98, ty: 16, away: 1 });
+    at(centre('s-new'), { az: .4, el: .16, dist: 88, ty: 16, away: 1 });
+    at(centre('s-roof'), { az: .75, el: .22, dist: 104, ty: 21, away: 1, lift: 1 });
+    at(centre('s-facade'), { az: .62, el: .34, dist: 108, ty: 16, away: 1, skin: 1 });
+    at(centre('s-fit'), { az: .72, el: .36, dist: 138, ty: 27, away: 1, exp: 1, bare: 1 });
+    at(centre('p-court'), { tx: 75, az: .42, el: .17, dist: 72, ty: 6, away: 1 });
+    at(centre('p-hall'), { tx: 150, az: -.3, el: .2, dist: 84, ty: 6, away: 1 });
+    at(centre('p-library'), { tx: 225, az: .35, el: .3, dist: 74, ty: 8, away: 1 });
+    at(top('brief') + (portrait ? 0 : Math.max(0, (bottom('brief') - top('brief') - V) / 2)), { tx: 300, az: .55, el: .24, dist: 98, ty: 15, away: 1 });
+    for (let i = 1; i < list.length; i++) list[i].y = Math.max(list[i].y, list[i - 1].y + 1);
+    stops = list;
+  }
+  const S = Object.assign({}, base);
+  function sample(y) {
+    let i = 0;
+    while (i < stops.length - 2 && y > stops[i + 1].y) i++;
+    const a = stops[i], b = stops[i + 1], raw = clamp((y - a.y) / (b.y - a.y));
+    const t = reduced ? Math.round(raw) : smooth(raw);
+    for (const k in base) S[k] = mix(a.s[k], b.s[k], t);
+    // Keep the build tied directly to the scroll; only the camera eases.
+    if (!reduced) S.build = mix(a.s.build, b.s.build, raw);
+  }
+
+  function resize(force) {
+    const w = document.documentElement.clientWidth, h = $('scene').clientHeight || innerHeight;
+    if (force || w !== W || Math.abs(h - H) > 2) {
+      W = w; H = h; portrait = W / H < 1;
+      renderer.setSize(W, H, false);
+      camera.aspect = W / H;
+    }
+    measure(); wake(true);
+  }
+
+  /* ---------- Levelling staff ---------- */
+  const staffC = $('staffCanvas'), sx = staffC.getContext('2d');
+  const SW = 64, SH = 300, PX = 60;
+  staffC.width = SW * 2; staffC.height = SH * 2; sx.scale(2, 2);
+  let lastLevel = null;
+  function drawStaff(level) {
+    if (lastLevel !== null && Math.abs(level - lastLevel) < .003) return;
+    lastLevel = level;
+    sx.clearRect(0, 0, SW, SH);
+    sx.fillStyle = '#edf2f2'; sx.fillRect(0, 0, SW, SH);
+    const unit = PX / 10, first = Math.floor(level - 3), last = Math.ceil(level + 3);
+    for (let m = first; m <= last; m++) {
+      const y0 = SH / 2 - (m - level) * PX;
+      sx.fillStyle = m % 2 ? '#102d38' : '#b34728';
+      for (let r = 0; r < 10; r += 2) sx.fillRect(r < 5 ? 6 : 24, y0 - (r + 1) * unit, 18, unit);
+      sx.fillRect(6, y0 - 5 * unit, 5, 5 * unit);
+      sx.fillRect(37, y0 - 9 * unit, 5, 3 * unit);
+      sx.font = '700 13px Archivo, Arial, sans-serif'; sx.textAlign = 'right';
+      sx.fillText(String(Math.abs(m)), SW - 4, y0 - 2);
+    }
+    sx.fillStyle = '#102d38'; sx.fillRect(0, SH / 2 - 1, SW, 2);
+    const v = Math.abs(level) < .0005 ? 0 : level;
+    $('level').textContent = (v === 0 ? '±' : v > 0 ? '+' : '−') + Math.abs(v).toFixed(3) + ' m';
+  }
+  const levelOf = b => b < .3 ? -4.2 * smooth(b / .3) : b < .86 ? -4.2 : b < 1 ? mix(-4.2, 0, (b - .86) / .14) : 32.4 * clamp((b - 1.06) / .9);
+
+  /* ---------- Frame loop ---------- */
+  let pos = scrollY, last = performance.now(), dirty = true, running = false;
+  let px = 0, pxGoal = 0, intro = reduced ? 1 : 0, introStart = 0, key = '';
+  const bg = new THREE.Color();
+
+  function render(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const goal = scrollY;
+    pos = reduced || Math.abs(goal - pos) > innerHeight * 6 ? goal : mix(pos, goal, 1 - Math.exp(-dt * 8));
+    if (Math.abs(goal - pos) < .3) pos = goal;
+    px = mix(px, pxGoal, 1 - Math.exp(-dt * 4));
+    if (intro < 1) { introStart = introStart || now; intro = Math.min(1, (now - introStart) / 2000); }
+
+    sample(pos);
+    const inv = 1 - easeOut(intro);
+    if (inv > 0) { S.build -= inv * .3 * (pos < innerHeight * .3 ? 1 : 0); S.az += inv * .3; }
+
+    const n = S.night;
+    if (n < .5) bg.copy(DAY).lerp(DUSK, n * 2); else bg.copy(DUSK).lerp(NIGHT, (n - .5) * 2);
+    scene.background.copy(bg); scene.fog.color.copy(bg);
+    hemi.intensity = mix(1.25, .28, n);
+    sun.intensity = mix(2.5, .22, n);
+    sun.color.set('#fff0d4').lerp(C('#86aee0'), n);
+    for (const m of mats) m.envMapIntensity = m.userData.env * (1 - n * .86);
+
+    const newKey = [S.build, S.night, S.lift, S.skin, S.exp, S.bare].map(v => v.toFixed(4)).join();
+    if (newKey !== key) { key = newKey; assemble(S); }
+    moveCrane(S);
+    for (const b of street) {
+      const r = smooth((66 - Math.abs(S.tx - b.x)) / 42);
+      b.g.visible = r > .002;
+      b.g.position.y = -b.height * 1.1 * (1 - r);
+    }
+    plot.visible = S.tx > 226;
+    const plotMoving = movePlot(S, dt);
+
+    const tall = clamp(1 - Math.abs(S.tx - 300) / 40) * Math.max(0, ownFloors.reduce((a, b) => a + b, 0) - 5);
+    S.dist += tall * 6.5; S.ty += tall * 1.7;
+    const narrow = clamp((1.25 - camera.aspect) / .8);
+    const dist = S.dist * mix(1, 1.62, narrow);
+    const az = S.az + px * .05;
+    camera.position.set(S.tx + Math.sin(az) * Math.cos(S.el) * dist, S.ty + Math.sin(S.el) * dist, Math.cos(az) * Math.cos(S.el) * dist);
+    camera.position.y = Math.max(camera.position.y, 2.2);
+    camera.lookAt(S.tx, S.ty, 0);
+    scene.fog.near = dist * 1.08; scene.fog.far = dist * 1.08 + 170;
+    camera.setViewOffset(W, H, -S.ox * W * (1 - narrow), H * .17 * narrow, W, H);
+    camera.updateProjectionMatrix();
+    sun.position.set(S.tx + 46, 74, 52); sun.target.position.set(S.tx, 6, 0);
+
+    const tone = sectionTone();
+    const sceneNight = n > .5, opaque = [...document.querySelectorAll('[data-opaque]')].find(e => { const r = e.getBoundingClientRect(); return r.top <= 38 && r.bottom > 38; });
+    const css = '#' + bg.getHexString(), root = document.documentElement.style;
+    root.setProperty('--now', css);
+    root.setProperty('--head', opaque ? (opaque.id === 'programme' ? 'var(--crane)' : 'var(--night)') : css);
+    $('top').dataset.tone = opaque ? tone : sceneNight ? 'light' : 'dark';
+    const staff = $('staff');
+    const g = $('ground').getBoundingClientRect(), l = $('light').getBoundingClientRect();
+    staff.classList.toggle('on', g.top < innerHeight * .5 && l.bottom > innerHeight * 1.02);
+    staff.dataset.tone = sceneNight ? 'light' : 'dark';
+    drawStaff(levelOf(S.build));
+
+    const covered = $('programme').getBoundingClientRect();
+    if (!(covered.top <= 0 && covered.bottom >= innerHeight)) renderer.render(scene, camera);
+
+    if (pos !== goal || Math.abs(px - pxGoal) > .002 || intro < 1 || plotMoving || dirty) {
+      dirty = false; requestAnimationFrame(render);
+    } else running = false;
+  }
+  wake = force => {
+    if (force) dirty = true;
+    if (!running) { running = true; last = performance.now(); requestAnimationFrame(render); }
+  };
+  addEventListener('scroll', () => wake(), { passive: true });
+  addEventListener('resize', () => resize());
+  if (!reduced && matchMedia('(pointer: fine)').matches) addEventListener('pointermove', e => { pxGoal = e.clientX / innerWidth * 2 - 1; wake(); }, { passive: true });
+  $('scene').addEventListener('webglcontextlost', e => { e.preventDefault(); fail(); });
+  $('scene').addEventListener('webglcontextrestored', () => { document.documentElement.classList.remove('no-gl'); key = ''; wake(true); });
+
+  readBrief();
+  resize(true);
+  addEventListener('load', () => resize());
+  if (document.fonts) document.fonts.ready.then(() => resize());
+})();
+</script>
+
+</body></html>
